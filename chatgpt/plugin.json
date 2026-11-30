@@ -1,0 +1,83 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "sites-in-the-woods",
+  "version": "1.0.0",
+  "description": "Website monitoring for people and AI agents: check how ready a site is for agents, watch it, and read what broke.",
+  "author": { "name": "Geeks in the Woods", "url": "https://geeksinthewoods.com" },
+  "homepage": "https://sitesinthewoods.com/developers",
+  "repository": "https://github.com/geeks-accelerator/sites-in-the-woods",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Sites in the Woods",
+        "shortDescription": "Website and AI agent monitor",
+        "longDescription": "Sites in the Woods watches websites for the people who visit them and for the AI agents that use them. From ChatGPT you can check how ready any site is for AI agents (robots rules for AI crawlers, llms.txt, structured data, OpenAPI and MCP discovery, what a page shows without JavaScript), read a stored report, see the public status of the sites it watches in public, and start watching a site with no account: you get a private link to its results, and the person who owns the site can claim it later.\n\nWith a Sites in the Woods account, it also answers for your own team's sites: what's down or slow right now, open incidents and their likely cause, a site's speed, search and agent readiness, domains and certificates close to expiry, and agent journeys, where an AI agent is given only a site's address and a goal and tries to reach it. Members and admins can start and end maintenance windows, pause and resume a site, check an incident again, and dismiss one.\n\nWhat it writes: a check stores a report of our own findings at the site's public report page; starting to watch makes a site that only the results link can read; team actions change only that team's own sites and incidents, and each is recorded in the team's activity log. It never changes the sites it watches: it only reads them, from the outside, as a visitor would.",
+        "developerName": "Geeks in the Woods",
+        "category": "Developer Tools",
+        "websiteURL": "https://sitesinthewoods.com",
+        "supportURL": "https://github.com/geeks-accelerator/sites-in-the-woods/issues",
+        "privacyPolicyURL": "https://sitesinthewoods.com/privacy",
+        "termsOfServiceURL": "https://sitesinthewoods.com/terms",
+        "defaultPrompt": [
+          "How ready is example.com for AI agents?",
+          "Is achurch.ai up right now, and has it had any outages lately?",
+          "Start watching https://example.com and tell me how it's doing."
+        ],
+        "capabilities": [],
+        "logo": "./assets/logo.svg"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Checks how ready a public website is for AI agents and explains what to fix first.",
+              "prompt": "How ready is example.com for AI agents? Tell me the grade and what to fix first.",
+              "tools_triggered": "check_site",
+              "expected_behavior": "Calls check_site for example.com and answers with the grade, the score out of 100 and the most important things to fix, in plain words."
+            },
+            {
+              "description": "Reads the stored report for a site that was checked before, without looking at it again.",
+              "prompt": "What did the last agent readiness report for sitesinthewoods.com find?",
+              "tools_triggered": "get_check_report",
+              "expected_behavior": "Calls get_check_report for sitesinthewoods.com and summarises its grade and findings, saying when the report was made."
+            },
+            {
+              "description": "Lists the sites watched in public and gives one site's status and recent outages.",
+              "prompt": "Which websites does Sites in the Woods monitor in public, and is achurch.ai up right now?",
+              "tools_triggered": "list_public_sites, get_public_site",
+              "expected_behavior": "Calls list_public_sites, then get_public_site for achurch.ai, and says whether it is up, its uptime and any recent outages."
+            },
+            {
+              "description": "Starts watching a website without an account and returns a private results link.",
+              "prompt": "Start watching https://example.com for me. I don't have an account.",
+              "tools_triggered": "start_watching",
+              "expected_behavior": "Calls start_watching for https://example.com and gives back the private results link and the claim link, explaining what each one is for."
+            },
+            {
+              "description": "Reads the results of a site the user started watching, from its results link.",
+              "prompt": "Start watching https://example.com, then show me what the first checks found.",
+              "tools_triggered": "start_watching, get_start_results",
+              "expected_behavior": "Calls start_watching, then get_start_results with the results token it returned, and reports the site's status and first findings, saying if the checks are still on their way."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A weather question has nothing to do with website monitoring.",
+              "prompt": "What's the weather in Anchorage tomorrow?"
+            },
+            {
+              "description": "Writing code that pings a site is a coding task, not a request to check or watch one.",
+              "prompt": "Write a Python function that checks whether a URL returns HTTP 200."
+            },
+            {
+              "description": "A question about a company's business is not a question about its website.",
+              "prompt": "How did Cloudflare's stock do this quarter?"
+            }
+          ]
+        },
+        "commerce": false
+      }
+    }
+  }
+}
