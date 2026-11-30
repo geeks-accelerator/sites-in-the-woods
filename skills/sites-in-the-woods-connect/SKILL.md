@@ -26,10 +26,10 @@ The person stores it as `SITES_IN_THE_WOODS_API_KEY` (their shell profile or a s
 **Claude Code:**
 
 ```
-claude mcp add --transport http sites-in-the-woods https://sitesinthewoods.com/mcp --header "Authorization: Bearer $SITES_IN_THE_WOODS_API_KEY"
+claude mcp add --transport http --scope user sites-in-the-woods https://sitesinthewoods.com/mcp --header "Authorization: Bearer $SITES_IN_THE_WOODS_API_KEY"
 ```
 
-**Cursor (~/.cursor/mcp.json):**
+**Cursor:**
 
 ```
 {
@@ -44,7 +44,15 @@ claude mcp add --transport http sites-in-the-woods https://sitesinthewoods.com/m
 }
 ```
 
-**VS Code (.vscode/mcp.json):**
+**Codex:**
+
+```
+[mcp_servers.sites-in-the-woods]
+url = "https://sitesinthewoods.com/mcp"
+bearer_token_env_var = "SITES_IN_THE_WOODS_API_KEY"
+```
+
+**VS Code:**
 
 ```
 {
@@ -70,7 +78,7 @@ claude mcp add --transport http sites-in-the-woods https://sitesinthewoods.com/m
 
 Without MCP, call the API with `Authorization: Bearer $SITES_IN_THE_WOODS_API_KEY`.
 
-**Without a key:** an MCP client that signs in with OAuth needs only the address `https://sitesinthewoods.com/mcp`; the person signs in in their browser and picks the team and a role (no higher than their own). From a terminal, `npx sites-in-the-woods login` does the same with a code they approve in the browser.
+**Without a key:** an MCP client that signs in with OAuth needs only the address `https://sitesinthewoods.com/mcp`; the person signs in in their browser and picks the team and a role (no higher than their own). Each app's steps, including Claude and ChatGPT, which connect only that way: https://sitesinthewoods.com/developers/mcp. From a terminal, `npx sites-in-the-woods login` does the same with a code they approve in the browser.
 
 ## 4. Check it
 
